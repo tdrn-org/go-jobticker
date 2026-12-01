@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	tracehelper "github.com/tdrn-org/go-jobticker/internal/trace"
+	tracehelper "github.com/tdrn-org/go-trace"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -29,7 +29,7 @@ type SequentialQueue struct {
 	jobs       []JobFunc
 	cancel     context.CancelFunc
 	logger     *slog.Logger
-	tracer     *tracehelper.Tracer
+	tracer     *tracehelper.TracePoint
 	shutdownWG sync.WaitGroup
 	mutex      sync.Mutex
 }
@@ -48,7 +48,7 @@ func StartSequential(ctx context.Context, schedule, deadline time.Duration, jobs
 		jobs:     append([]JobFunc{}, jobs...),
 		cancel:   cancel,
 		logger:   logger,
-		tracer:   tracehelper.NewTracer[SequentialQueue](trace.WithInstrumentationAttributes(attribute.String("jobticker", schedule.String()))),
+		tracer:   tracehelper.NewTracePoint[SequentialQueue]("", trace.WithInstrumentationAttributes(attribute.String("jobticker", schedule.String()))),
 	}
 	q.shutdownWG.Go(func() {
 		q.run(cancelCtx)
