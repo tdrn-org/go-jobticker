@@ -5,7 +5,7 @@ go 1.26.0
 toolchain go1.27.1
 
 require (
-	github.com/adhocore/gronx v1.20.14
+	github.com/adhocore/gronx v1.20.17
 	github.com/stretchr/testify v1.12.1
 	github.com/tdrn-org/go-trace v0.0.2
 	go.opentelemetry.io/otel/trace v1.47.0
